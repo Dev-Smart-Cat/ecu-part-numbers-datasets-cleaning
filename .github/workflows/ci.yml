@@ -11,7 +11,7 @@ jobs:
     build:
         runs-on: ubuntu-latest
         env:
-          DATA_DIR: test/fixtures
+          DATA_DIR: tests/fixtures
 
         strategy:
             matrix:
