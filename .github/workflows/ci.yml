@@ -10,6 +10,8 @@ on:
 jobs:
     build:
         runs-on: ubuntu-latest
+        env:
+          DATA_DIR: test/fixtures
 
         strategy:
             matrix:
@@ -32,8 +34,6 @@ jobs:
                     --health-interval 10s
                     --health-timeout 5s
                     --health-retries 5
-
-                    DATA_DIR: tests/fixtures
         
         steps:
             - name: Checkout repository
