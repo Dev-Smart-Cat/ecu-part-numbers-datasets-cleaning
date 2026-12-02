@@ -60,7 +60,7 @@ def create_file_path(relative_file_path):
     '''
 
     # Get the project's file path 
-    PROJECTS_ROOT = Path(".").resolve().parent
+    PROJECTS_ROOT = Path("..").resolve().parent
 
     # Get the path from the raw .csv files locally by passing the path
     # as a env var DATA_DIR, so that GitHub Actions workflow can be directed to the 
