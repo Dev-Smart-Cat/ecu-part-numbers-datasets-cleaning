@@ -1,0 +1,70 @@
+name: CI pipeline
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+        branches: [main]
+
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+
+        strategy:
+            matrix:
+                python-version: ["3.11", "3.12", "3.13", "3.14"]
+
+        # Service containers
+        services:
+            postgres:
+                image: postgres:17
+                env:
+                    DATA_DIR: tests/fixtures
+                    POSTGRES_USER: ${{ secrets.USER_NAME }}
+                    POSTGRES_PASSWORD: ${{ secrets.PASSWORD }}
+                    POSTGRES_DB: ${{ secrets.DB_NAME }}
+                ports:
+                    - 5432:5432
+                
+                options: >-
+                    --health-cmd pg_isready
+                    --health-interval 10s
+                    --health-timeout 5s
+                    --health-retries 5
+
+                    DATA_DIR: tests/fixtures
+        
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+
+            - name: Set up Python
+              uses: actions/setup-python@v5
+              with:
+                python-version: ${{ matrix.python-version }}
+                cache: "pip"
+
+            - name: Install dependencies
+              run: pip install -r requirements.txt
+            
+            - name: Run Chrysler Notebook
+              run: jupyter nbconvert --to notebook --execute --inplace notebooks/part-number-dataset-chrysler.ipynb
+
+            - name: Run Ford Notebook
+              run: jupyter nbconvert --to notebook --execute --inplace notebooks/part-number-dataset-ford.ipynb
+
+            - name: Run GM Notebook
+              run: jupyter nbconvert --to notebook --execute --inplace notebooks/part-number-dataset-gm.ipynb
+
+            - name: Run Isuzu Notebook
+              run: jupyter nbconvert --to notebook --execute --inplace notebooks/part-number-dataset-isuzu.ipynb
+
+            - name: Run Mazda Notebook
+              run: jupyter nbconvert --to notebook --execute --inplace notebooks/part-number-dataset-mazda.ipynb
+
+            - name: Run Nissan Notebook
+              run: jupyter nbconvert --to notebook --execute --inplace notebooks/part-number-dataset-nissan.ipynb
+
+            - name:
+              run: jupyter nbconvert --to notebook -execute --inplace notebooks/part-number-dataset-toyota.ipynb
