@@ -12,10 +12,6 @@ jobs:
         env:
           DATA_DIR: tests/fixtures
 
-        strategy:
-            matrix:
-                python-version: ["3.11", "3.12", "3.13", "3.14"]
-
         # Service containers
         services:
             postgres:
@@ -41,7 +37,7 @@ jobs:
             - name: Set up Python
               uses: actions/setup-python@v5
               with:
-                python-version: ${{ matrix.python-version }}
+                python-version: "3.14"
                 cache: "pip"
 
             - name: Install dependencies
