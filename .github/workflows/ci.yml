@@ -21,10 +21,10 @@ jobs:
             postgres:
                 image: postgres:17
                 env:
-                    DATA_DIR: tests/fixtures
                     POSTGRES_USER: ${{ secrets.USER_NAME }}
                     POSTGRES_PASSWORD: ${{ secrets.PASSWORD }}
                     POSTGRES_DB: ${{ secrets.DB_NAME }}
+                    POSTGRES_HOST: ${{ secrets.HOST }}
                 ports:
                     - 5432:5432
                 
