@@ -47,20 +47,18 @@ def import_datasets_to_db(df, df_name=str):
     return df.to_sql(df_name, engine, if_exists='replace', index=False)
 
 
-def create_file_path(relative_file_path):
+def create_file_path(relative_file_path, root_path):
 
     '''
     Create a file path from the datasets on /data directory.
 
     Parameters: 
         str: String with the relative path from the dataset will be cleaned.
+        str: String with the projects' root.
 
     Returns:
         Full relative from the dataset will be passed on the pd.read_csv() function.
     '''
-
-    # Get the project's file path 
-    PROJECTS_ROOT = Path("..").resolve().parent
 
     # Get the path from the raw .csv files locally by passing the path
     # as a env var DATA_DIR, so that GitHub Actions workflow can be directed to the 
@@ -72,7 +70,7 @@ def create_file_path(relative_file_path):
     # where the .csv files are located
     if not data_dir.is_absolute():
         # Join the projects' absolute project root with the data directory
-        data_dir = PROJECTS_ROOT /data_dir
+        data_dir = root_path / data_dir
 
     # Finally join the absolute data directory path with the passed .csv file path
     csv_path = data_dir / relative_file_path
