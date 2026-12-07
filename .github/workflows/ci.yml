@@ -9,10 +9,15 @@ on:
 jobs:
     build:
         runs-on: ubuntu-latest
+        # Credentials for notebook process
         env:
           DATA_DIR: tests/fixtures
+          DBNAME: ${{ secrets.DB_NAME}}
+          USER: ${{ secrets.USER_NAME }}
+          PASSWORD: ${{ secrets.PASSWORD }}
+          HOST: ${{ secrets.HOST }}
 
-        # Service containers
+        # Credentials for configuring Postgres container
         services:
             postgres:
                 image: postgres:17
@@ -20,7 +25,6 @@ jobs:
                     POSTGRES_USER: ${{ secrets.USER_NAME }}
                     POSTGRES_PASSWORD: ${{ secrets.PASSWORD }}
                     POSTGRES_DB: ${{ secrets.DB_NAME }}
-                    POSTGRES_HOST: ${{ secrets.HOST }}
                 ports:
                     - 5432:5432
                 
