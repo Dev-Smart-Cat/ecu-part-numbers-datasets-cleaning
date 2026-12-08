@@ -75,3 +75,11 @@ jobs:
 
             - name: Lint with flake8
               run: python3.14 -m flake8 --max-line-length=120
+
+            # Auditing dependencies vulnerabilities with pip-audit
+            - name: Install pip-audit
+              run: python -m pip install pip-audit
+
+            # --desc: shows vulnerability description in the output
+            - name:
+              run: pip-audit -r requirements.txt --desc
