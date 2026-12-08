@@ -70,5 +70,8 @@ jobs:
             
             # Lint the code inside the notebooks and utils, to check the best coding practices, 
             # style issues and common mistakes 
+            - name: Install flake8
+              run: python -m pip install flake8
+
             - name: Lint with flake8
-              run: flake8
+              run: python3.14 -m flake8
