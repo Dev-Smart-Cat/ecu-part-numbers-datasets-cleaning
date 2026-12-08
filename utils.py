@@ -27,19 +27,19 @@ def import_datasets_to_db(df, df_name=str):
     '''
     Import the df cleaned to the db
 
-    Parameters: 
+    Parameters:
         df (DataFrame): main df to import to the db.
         df_name: string to label the df into the db.
 
     Returns:
-        Import the df to the db. 
+        Import the df to the db.
     '''
     # Setting up the connection with the PosgreSQL
-    dbname=os.getenv("DBNAME")
-    user=os.getenv("USER")
-    password=os.getenv("PASSWORD")
-    host=os.getenv("HOST")
-    port=5432
+    dbname = os.getenv("DBNAME")
+    user = os.getenv("USER")
+    password = os.getenv("PASSWORD")
+    host = os.getenv("HOST")
+    port = 5432
 
     # String connection for SQLAlchemy (using psycopg2 as driver)
     engine = create_engine(f'postgresql+psycopg2://{user}:{password}@{host}:{port}/{dbname}')
@@ -52,7 +52,7 @@ def create_file_path(relative_file_path, root_path):
     '''
     Create a file path from the datasets on /data directory.
 
-    Parameters: 
+    Parameters:
         str: String with the relative path from the dataset will be cleaned.
         str: String with the projects' root.
 
@@ -61,7 +61,7 @@ def create_file_path(relative_file_path, root_path):
     '''
 
     # Get the path from the raw .csv files locally by passing the path
-    # as a env var DATA_DIR, so that GitHub Actions workflow can be directed to the 
+    # as a env var DATA_DIR, so that GitHub Actions workflow can be directed to the
     # synthetic .csv files on tests\fixtures on its VM
     data_dir = Path(os.getenv("DATA_DIR", "data/raw_datasets"))
 
@@ -75,7 +75,7 @@ def create_file_path(relative_file_path, root_path):
     # Finally join the absolute data directory path with the passed .csv file path
     csv_path = data_dir / relative_file_path
 
-    # Guard clause when the csv_file does not return file path 
+    # Guard clause when the csv_file does not return file path
     # or a symbolic link
     if not csv_path.is_file():
         # Raise an error when the file path is not found
