@@ -67,3 +67,8 @@ jobs:
 
             - name:
               run: jupyter nbconvert --to notebook --execute --inplace notebooks/part-number-dataset-toyota.ipynb
+            
+            # Lint the code inside the notebooks and utils, to check the best coding practices, 
+            # style issues and common mistakes 
+            - name: Lint with flake8
+              run: flake8
