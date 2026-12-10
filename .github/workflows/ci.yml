@@ -83,3 +83,13 @@ jobs:
             # --desc: shows vulnerability description in the output
             - name:
               run: pip-audit -r requirements.txt --desc
+
+            - name: Checkout code
+              uses: actions/checkout@v4
+              with:
+                fetch-depth: 0
+            
+            - name: Secret Scanning
+              uses: trufflesecurity/trufflehog@main
+              with:
+                extra_args: --results=verified
